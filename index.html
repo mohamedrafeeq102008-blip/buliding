@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Restaurant - Order Taking</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Restaurant - Order Taking</h1>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+            <nav id="main-nav">
+                <a href="index.html" class="active">Take Orders</a>
+                <a href="manage-menu.html">Manage Menu</a>
+                <a href="sales-report.html">Sales Report</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="menu-section">
+                <h2>Menu Items</h2>
+                <div id="menu-grid" class="menu-grid">
+                    <!-- Menu items will be loaded here -->
+                </div>
+            </div>
+
+            <div class="cart-section">
+                <div class="cart-header">
+                    <h2>Cart</h2>
+                    <button id="clear-cart" class="btn-clear">Clear</button>
+                </div>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Cart is empty</p>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <strong>Total: ₹<span id="cart-total">0.00</span></strong>
+                    </div>
+                    <button id="take-order" class="btn-order" disabled>Pay Now</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bill Modal -->
+    <div id="bill-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Bill</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="bill-content" class="bill-content">
+                <!-- Bill content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button id="print-bill" class="btn-print">Print Bill</button>
+                <button id="close-bill" class="btn-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="js/order.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const nav = document.getElementById('main-nav');
+            
+            if (menuToggle && nav) {
+                menuToggle.addEventListener('click', () => {
+                    nav.classList.toggle('mobile-open');
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
+                        nav.classList.remove('mobile-open');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
